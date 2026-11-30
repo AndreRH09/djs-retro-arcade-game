@@ -29,6 +29,12 @@ func _on_match_state_changed(new_state: MatchController.State) -> void:
 			# Pitazo al iniciar el juego tras el saque y al anotarse un gol.
 			SoundPlayer.play(SoundPlayer.Sound.WHISTLE)
 			MusicPlayer.play_music(MusicPlayer.Music.GAMEPLAY)
+		MatchController.State.TIME_UP:
+			SoundPlayer.play(SoundPlayer.Sound.WHISTLE)
 		MatchController.State.FINISHED:
 			SoundPlayer.play(SoundPlayer.Sound.WHISTLE)
-			MusicPlayer.play_music(MusicPlayer.Music.WIN)
+			# La música de victoria solo suena si gana el equipo del jugador.
+			if controller.winner_team == 0:
+				MusicPlayer.play_music(MusicPlayer.Music.WIN)
+			else:
+				MusicPlayer.play_music(MusicPlayer.Music.TOURNAMENT)

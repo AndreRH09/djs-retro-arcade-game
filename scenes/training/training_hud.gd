@@ -17,6 +17,7 @@ func _draw() -> void:
 	draw_string(font, Vector2(6, 9), "P1: flechas · K pase · L tiro", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, ink)
 	draw_string(font, Vector2(6, 19), "P2: WASD · F pase · G tiro", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, ink)
 	draw_string(font, Vector2(size.x - 50, 9), "R reinicia", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, ink)
+	draw_string(font, Vector2(size.x - 50, 19), "Esc: menú", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, ink)
 	var status := "BALON LIBRE · Acércate para controlarlo"
 	var world := get_parent().get_parent()
 	if not world.last_cpu_action.is_empty():

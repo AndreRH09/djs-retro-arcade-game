@@ -186,7 +186,8 @@ func after_movement(delta: float) -> void:
 	if has_ball():
 		ball.follow_carrier(delta)
 		return
-	if player.control_scheme == Player.ControlScheme.CPU:
+	# Los cerebros del partido recogen cualquier balón libre que alcancen.
+	if player.control_scheme == Player.ControlScheme.CPU and player.brain == null:
 		var interceptor := player.cpu_interceptor
 		if not is_instance_valid(interceptor) or not interceptor.enabled or interceptor.ball != ball:
 			return

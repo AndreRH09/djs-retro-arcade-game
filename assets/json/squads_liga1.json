@@ -1,0 +1,50 @@
+[
+	{
+		"club": "MELGAR",
+		"formation": "2-1-2",
+		"players": [
+			{"name": "R. QUISPE", "skin": 1, "role": 0, "speed": 76, "power": 100},
+			{"name": "J. MAMANI", "skin": 1, "role": 1, "speed": 78, "power": 165},
+			{"name": "L. CONDORI", "skin": 0, "role": 1, "speed": 77, "power": 160},
+			{"name": "A. HUAMAN", "skin": 1, "role": 2, "speed": 81, "power": 172},
+			{"name": "B. ZEVALLOS", "skin": 0, "role": 3, "speed": 84, "power": 182},
+			{"name": "C. TICONA", "skin": 2, "role": 3, "speed": 82, "power": 178}
+		]
+	},
+	{
+		"club": "ALIANZA",
+		"formation": "2-2-1",
+		"players": [
+			{"name": "M. CAMPOS", "skin": 2, "role": 0, "speed": 77, "power": 100},
+			{"name": "D. GARCIA", "skin": 2, "role": 1, "speed": 79, "power": 168},
+			{"name": "P. LOBATON", "skin": 1, "role": 1, "speed": 76, "power": 166},
+			{"name": "K. SALAS", "skin": 2, "role": 2, "speed": 82, "power": 174},
+			{"name": "E. VASQUEZ", "skin": 1, "role": 2, "speed": 80, "power": 170},
+			{"name": "H. BALLON", "skin": 2, "role": 3, "speed": 85, "power": 184}
+		]
+	},
+	{
+		"club": "CRISTAL",
+		"formation": "1-2-2",
+		"players": [
+			{"name": "S. PALACIOS", "skin": 0, "role": 0, "speed": 78, "power": 100},
+			{"name": "G. MEDINA", "skin": 0, "role": 1, "speed": 78, "power": 167},
+			{"name": "F. CASTRO", "skin": 1, "role": 2, "speed": 81, "power": 171},
+			{"name": "N. YOTUN", "skin": 1, "role": 2, "speed": 80, "power": 175},
+			{"name": "T. RIVERA", "skin": 0, "role": 3, "speed": 85, "power": 180},
+			{"name": "W. CHAVEZ", "skin": 2, "role": 3, "speed": 83, "power": 179}
+		]
+	},
+	{
+		"club": "CIENCIANO",
+		"formation": "3-1-1",
+		"players": [
+			{"name": "O. CUSIHUAMAN", "skin": 1, "role": 0, "speed": 75, "power": 100},
+			{"name": "V. INCA", "skin": 1, "role": 1, "speed": 80, "power": 169},
+			{"name": "I. CCAMA", "skin": 1, "role": 1, "speed": 77, "power": 164},
+			{"name": "U. PUMA", "skin": 0, "role": 1, "speed": 76, "power": 162},
+			{"name": "Q. ROJAS", "skin": 1, "role": 2, "speed": 81, "power": 173},
+			{"name": "X. ARONI", "skin": 2, "role": 3, "speed": 86, "power": 186}
+		]
+	}
+]
