@@ -1,5 +1,5 @@
 extends Node2D
-## Práctica con balón: R restablece las posiciones iniciales y el balón.
+## Práctica con balón: R restablece las posiciones iniciales y el balón; Esc vuelve al menú.
 
 @export var ball: SoccerBall
 var _spawn_positions: Dictionary = {}
@@ -16,11 +16,15 @@ func _ready() -> void:
 	for player: Player in _spawn_positions:
 		if player.control_scheme == Player.ControlScheme.CPU:
 			player.ball_interaction.action_released.connect(_on_cpu_action.bind(player))
+	MusicPlayer.play_music(MusicPlayer.Music.GAMEPLAY)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("reset_training"):
 		reset_practice()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_cancel"):
+		GameState.go_to(GameState.MAIN_MENU_SCENE)
 		get_viewport().set_input_as_handled()
 
 

@@ -26,6 +26,11 @@ enum State {MOVING, TACKLING, RECOVERING}
 ## Solo el partido añade entradas con contacto; la práctica mantiene su control.
 @onready var ball_tackle: PlayerBallTackle = get_node_or_null("PlayerBallTackle") as PlayerBallTackle
 
+## Partido 6v6: cerebro de la CPU (CpuDecisionBrain o GoalkeeperBrain). Si es null,
+## se usa la IA del entrenamiento (patrulla, intercepción, ataque y defensa).
+var brain: Node
+## Los arqueros nunca pasan a control humano.
+var is_goalkeeper := false
 var heading := Vector2.RIGHT
 var state := State.MOVING
 var _tackle_time_left := 0.0
@@ -53,9 +58,12 @@ func _physics_process(delta: float) -> void:
 
 	if state == State.MOVING:
 		if control_scheme == ControlScheme.CPU:
-			if has_ball() and is_instance_valid(cpu_defense):
-				cpu_defense.reset()
-			cpu_attack.update(global_position, speed, delta, movement_bounds)
+			if brain != null:
+				brain.think(delta)
+			else:
+				if has_ball() and is_instance_valid(cpu_defense):
+					cpu_defense.reset()
+				cpu_attack.update(global_position, speed, delta, movement_bounds)
 		if ball_interaction.update_action(delta):
 			velocity = Vector2.ZERO
 		else:
@@ -79,6 +87,11 @@ func _physics_process(delta: float) -> void:
 
 
 func update_movement(delta: float) -> void:
+	if control_scheme == ControlScheme.CPU and brain != null:
+		# Una entrada ya fijó su dirección y velocidad; el cerebro no la reemplaza.
+		if state != State.TACKLING:
+			velocity = brain.get_velocity(delta)
+		return
 	if control_scheme == ControlScheme.CPU:
 		# MARCAJE: perseguir al portador rival y cubrir nuestra portería.
 		# Un balón libre desactiva la defensa y conserva la intercepción predictiva.
@@ -176,6 +189,8 @@ func reset_cpu_controllers() -> void:
 	cpu_attack.reset()
 	if is_instance_valid(cpu_defense):
 		cpu_defense.reset()
+	if brain != null:
+		brain.reset()
 	_ball_controlled_movement = false
 
 

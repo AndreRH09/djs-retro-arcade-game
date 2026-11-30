@@ -29,6 +29,11 @@ func _ready() -> void:
 		_channels.append(channel)
 
 
+func set_volume_db(volume_db: float) -> void:
+	for channel in _channels:
+		channel.volume_db = volume_db
+
+
 func play(sound: Sound) -> void:
 	if not SFX_MAP.has(sound):
 		return

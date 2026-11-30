@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="DSJRetro"
-run/main_scene="res://scenes/match/match.tscn"
+run/main_scene="res://scenes/ui/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 KeyUtils="*uid://bnk41kgq4y84w"
 SoundPlayer="*res://scenes/audio/sound_player.gd"
 MusicPlayer="*res://scenes/audio/music_player.gd"
+GameState="*res://scenes/game/game_state.gd"
 
 [display]
 

@@ -37,7 +37,7 @@ func _input(event: InputEvent) -> void:
 				close_help()
 				get_viewport().set_input_as_handled()
 				return
-	# R no debe reiniciar el partido mientras se leen los controles.
+	# Ninguna otra tecla debe llegar al partido mientras se leen los controles.
 	if help_open:
 		get_viewport().set_input_as_handled()
 
@@ -76,14 +76,14 @@ func _draw() -> void:
 	draw_rect(Rect2(origin, PANEL_SIZE), BACKGROUND)
 	draw_rect(Rect2(origin, PANEL_SIZE), INK, false, 1.0)
 	_center_text("CONTROLES - PAUSA", origin + Vector2(132, 17), 7, YELLOW)
-	_line("P1: FLECHAS PARA MOVERSE", origin, 36, YELLOW)
-	_line("K: PASAR (APUNTA HACIA P2)", origin, 48)
-	_line("L: MANTENER Y SOLTAR PARA DISPARAR", origin, 60)
-	_line("P2: WASD PARA MOVERSE", origin, 80, YELLOW)
-	_line("F: PASAR (APUNTA HACIA P1)", origin, 92)
-	_line("G: MANTENER Y SOLTAR PARA DISPARAR", origin, 104)
-	_line("SIN BALON: MUEVETE + L/G PARA ROBAR", origin, 120)
-	_line("ATACA A LA DERECHA. R: NUEVO PARTIDO", origin, 132)
+	_line("P1: FLECHAS - K PASE - L TIRO (MANTENER)", origin, 36, YELLOW)
+	_line("P2: WASD - F PASE - G TIRO (MANTENER)", origin, 50, YELLOW)
+	_line("CON BALON: APUNTA Y PASA O CARGA EL TIRO", origin, 66)
+	_line("SIN BALON: PASE = CAMBIAR DE JUGADOR", origin, 78)
+	_line("SIN BALON: MUEVETE + TIRO = ENTRADA", origin, 90)
+	_line("EL CONTROL PASA SOLO AL MAS CERCANO", origin, 102)
+	_line("EL ARQUERO SIEMPRE LO MANEJA LA CPU", origin, 114)
+	_line("P1 ATACA A LA DERECHA. ESC: PAUSA", origin, 132)
 	_center_text("F1 O ESC PARA VOLVER", origin + Vector2(132, 147), 5, YELLOW)
 
 

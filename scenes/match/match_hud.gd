@@ -1,3 +1,4 @@
+class_name MatchHud
 extends Node2D
 ## Presentación retro del partido. Las reglas y los goles pertenecen al controlador.
 
@@ -10,6 +11,7 @@ extends Node2D
 @export var human_team_name := "MELGAR"
 @export var cpu_team_name := "ALIANZA"
 
+const TIME_UP_ART: Texture2D = preload("res://assets/art/ui/times-up.png")
 const INK := Color("dedede")
 const YELLOW := Color("e8ef00")
 const BACKGROUND := Color("252525")
@@ -51,24 +53,26 @@ func _draw() -> void:
 
 func _carrier_name() -> String:
 	if is_instance_valid(ball) and ball.carrier is Player:
-		var player := ball.carrier as Player
-		match player.control_scheme:
-			Player.ControlScheme.P1:
-				return "P1"
-			Player.ControlScheme.P2:
-				return "P2"
-		return player.display_name.to_upper()
+		# Nombre de la plantilla; los humanos lo ven además con su etiqueta 1P/2P.
+		return (ball.carrier as Player).display_name.to_upper()
 	return "BALON LIBRE"
 
 
 func _status_text() -> String:
 	match controller.state:
-		MatchController.State.KICKOFF:
-			return "SAQUE"
 		MatchController.State.GOAL:
 			return "GOL!"
 		MatchController.State.FINISHED:
 			return "FINAL"
+		MatchController.State.TIME_UP:
+			return "0:00"
+	if controller.golden_goal:
+		return "ORO"
+	if controller.has_clock():
+		var seconds := ceili(controller.clock_left)
+		return "%d:%02d" % [seconds / 60, seconds % 60]
+	if controller.state == MatchController.State.KICKOFF:
+		return "SAQUE"
 	return "A %d" % controller.goals_to_win if controller.goals_to_win > 0 else "LIBRE"
 
 
@@ -77,20 +81,34 @@ func _draw_notice(size: Vector2) -> void:
 	var detail := ""
 	match controller.state:
 		MatchController.State.KICKOFF:
-			title = "SAQUE " + _team_name(controller.kickoff_team)
+			title = "GOL DE ORO" if controller.golden_goal else "SAQUE " + _team_name(controller.kickoff_team)
 			detail = "EMPIEZA EN %d" % maxi(1, ceili(controller.time_left))
+			if controller.golden_goal:
+				detail = "EL PROXIMO GOL GANA - " + detail
 		MatchController.State.GOAL:
 			title = "GOL DE " + _team_name(controller.last_scoring_team)
 			detail = "PREPARANDO SAQUE" if controller.winner_team < 0 else "PARTIDO TERMINADO"
 		MatchController.State.FINISHED:
-			title = "GANAN " + _team_name(controller.winner_team)
-			detail = "R PARA JUGAR DE NUEVO"
+			title = "GANA " + _team_name(controller.winner_team)
+			detail = "%d - %d   K/ENTER PARA CONTINUAR" % [controller.scores[0], controller.scores[1]]
+		MatchController.State.TIME_UP:
+			_draw_time_up(size)
+			return
 	if title.is_empty():
 		return
 	var origin := (size * 0.5 - Vector2(76, 16)).floor()
 	draw_rect(Rect2(origin, Vector2(152, 30)), BACKGROUND)
 	_center_text(title, origin + Vector2(76, 13), 7, YELLOW)
 	_center_text(detail, origin + Vector2(76, 25), 4, INK)
+
+
+func _draw_time_up(size: Vector2) -> void:
+	var point := ((size - TIME_UP_ART.get_size()) * 0.5 - Vector2(0, 8)).floor()
+	draw_texture(TIME_UP_ART, point)
+	var detail := "EMPATE: GOL DE ORO" if controller.winner_team < 0 else "GANA " + _team_name(controller.winner_team)
+	var origin := Vector2(floorf(size.x / 2.0) - 60, point.y + TIME_UP_ART.get_height() + 1)
+	draw_rect(Rect2(origin, Vector2(120, 11)), BACKGROUND)
+	_center_text(detail, origin + Vector2(60, 8), 5, YELLOW)
 
 
 func _team_name(team: int) -> String:

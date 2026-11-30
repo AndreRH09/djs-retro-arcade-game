@@ -87,6 +87,17 @@ func try_collect(player: Node2D) -> bool:
 	return true
 
 
+## ATAJADA (HU-23): el arquero puede quedarse con un tiro todavía en vuelo,
+## a diferencia de try_collect, que solo admite un balón libre.
+func try_save(keeper: Node2D, reach: float) -> bool:
+	if goal_team >= 0 or state == State.CARRIED or not is_instance_valid(keeper):
+		return false
+	if height > pickup_height * 2.0 or global_position.distance_to(keeper.global_position) > reach:
+		return false
+	_take_possession(keeper)
+	return true
+
+
 func try_steal(new_carrier: Node2D, expected_carrier: Node2D) -> bool:
 	# TRANSFERENCIA ATÓMICA: solo el rival que sigue llevando el balón puede perderlo.
 	# El componente de entrada comprueba la dirección y el contacto antes de llamar.
