@@ -31,7 +31,7 @@ const PANEL := Color(0.08, 0.08, 0.14, 0.72)
 ## Recordar la última opción al volver de otra pantalla.
 static var last_selection := 0
 ## 2 PLAYERS: false = cooperativo (torneo juntos), true = P1 contra P2.
-static var versus_mode := false
+static var versus_mode := true
 
 var selection := 0
 var _font: Font

@@ -22,7 +22,9 @@ const RESULT_INPUT_DELAY := 0.8
 @export var controller: MatchController
 
 @onready var ball: SoccerBall = $Ball
-@onready var hud: MatchHud = $Overlay/Hud
+# ponytail: preload no depende de global_script_class_cache (se desincroniza y rompe el parser).
+const MatchHudScript := preload("res://scenes/match/match_hud.gd")
+@onready var hud: MatchHudScript = $Overlay/Hud
 @onready var left_goal: SoccerGoal = $LeftGoal
 @onready var right_goal: SoccerGoal = $RightGoal
 
